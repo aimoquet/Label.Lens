@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ll-canvas: #f5f0e7;
+  --ll-surface: #fffefa;
+  --ll-raised: #edeada;
+  --ll-chip: #e5e9dc;
+  --ll-ink: #292820;
+  --ll-ink-soft: #6e6c5f;
+  --ll-line: #e4dcc9;
+}
+
+html.dark {
+  --ll-canvas: #151813;
+  --ll-surface: #1d201b;
+  --ll-raised: #232722;
+  --ll-chip: #2a2e27;
+  --ll-ink: #ede8db;
+  --ll-ink-soft: #a6a393;
+  --ll-line: #31352c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: rgba(182, 108, 84, 0.28);
+  }
+
+  input,
+  select,
+  textarea {
+    @apply bg-surface text-ink border-line;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    @apply text-inkSoft;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b66c54;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-[11px] font-sans font-semibold uppercase tracking-[0.22em] text-inkSoft;
+  }
+
+  .btn-forest {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-ivory shadow-card transition-all duration-200 hover:bg-forest-deep hover:shadow-lift active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:border-terracotta hover:text-terracotta active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-terra {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-ivory shadow-card transition-all duration-200 hover:bg-terracotta-deep active:translate-y-px disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .panel {
+    @apply rounded-3xl border border-line bg-surface shadow-card;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm text-ink transition-colors focus:border-terracotta;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200;
+  }
+}
+
+/* ---- Verdict semantics (shared across report / compare / history) ---- */
+
+.v-pass { color: #2f6b4a; }
+.v-caution { color: #a9741f; }
+.v-stop { color: #a6472f; }
+.v-unknown { color: #6e6b60; }
+
+html.dark .v-pass { color: #8fc4a5; }
+html.dark .v-caution { color: #d9a856; }
+html.dark .v-stop { color: #d98a70; }
+html.dark .v-unknown { color: #a6a393; }
+
+.tint-pass { background-color: rgba(63, 122, 92, 0.12); }
+.tint-caution { background-color: rgba(176, 122, 34, 0.13); }
+.tint-stop { background-color: rgba(176, 82, 54, 0.12); }
+.tint-unknown { background-color: rgba(110, 107, 96, 0.12); }
+
+html.dark .tint-pass { background-color: rgba(97, 165, 124, 0.16); }
+html.dark .tint-caution { background-color: rgba(198, 146, 62, 0.16); }
+html.dark .tint-stop { background-color: rgba(198, 112, 84, 0.16); }
+html.dark .tint-unknown { background-color: rgba(166, 163, 147, 0.14); }
+
+.dot-pass { background-color: #2f6b4a; }
+.dot-caution { background-color: #c08a2e; }
+.dot-stop { background-color: #b2533a; }
+.dot-unknown { background-color: #8b887b; }
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--ll-raised);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 254, 250, 0.55),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+html.dark .skeleton::after {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 254, 250, 0.08),
+    transparent
+  );
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.scan-beam {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #b66c54, transparent);
+  box-shadow: 0 0 18px rgba(182, 108, 84, 0.45);
+  animation: sweep 2.4s ease-in-out infinite;
+}
+
+/* Readability veil placed over photographic backdrops (scanner dropzone). */
+.photo-veil {
+  background-color: rgba(245, 240, 231, 0.74);
+}
+
+html.dark .photo-veil {
+  background-color: rgba(21, 24, 19, 0.84);
+}

@@ -1,0 +1,25 @@
+LabelLens photography credits
+=============================
+All images below are royalty-free photographs downloaded and stored locally in
+this directory (public/assets) so the site never depends on external hosts.
+
+File                  Source (Unsplash / Pixabay CDN)
+----                  ------
+hero.jpg              https://images.unsplash.com/photo-1787569499510-ef18cc7ba7a5
+band-skincare.jpg     https://images.unsplash.com/photo-1634217620030-403525c4b9de
+band-food.jpg         https://images.unsplash.com/photo-1645291788569-312bdc4d87ae
+band-evidence.jpg     https://images.unsplash.com/photo-1761864293811-d6e937225df4
+cat-food.jpg          https://cdn.pixabay.com/photo/2015/12/09/17/11/vegetables-1085063_1280.jpg
+cat-skincare.jpg      https://images.unsplash.com/photo-1620916566398-39f1143ab7be
+sample-chips.jpg      https://images.unsplash.com/photo-1708746333908-3bd1463b85e6
+sample-chocolate.jpg  https://images.unsplash.com/photo-1610450949065-1f2841536c88
+sample-cereal.jpg     https://cdn.pixabay.com/photo/2016/11/21/11/57/bowl-1844894_1280.jpg
+sample-moisturizer.jpg https://images.unsplash.com/photo-1623143445418-40c192fa3d11
+sample-sunscreen.jpg  https://images.unsplash.com/photo-1552046122-03184de85e08
+sample-serum.jpg      https://images.unsplash.com/photo-1608571702419-f1267e9a18fb
+compare-duo.jpg       https://images.unsplash.com/photo-1722933375700-e297a7996265
+scan-backdrop.jpg     https://images.unsplash.com/photo-1547623641-d2c56c03e2a7
+
+License notes: Unsplash License (free commercial use, no attribution
+required) and Pixabay Content License respectively. This credits file is kept
+as a courtesy record of each asset's origin.

@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+*.egg
+.venv/
+venv/
+env/
+
+# SQLite databases (local dev only)
+*.db
+*.sqlite3
+
+# Environment secrets
+.env
+backend/.env
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Vite output logs (dev artifacts)
+frontend/vite_out.txt
+frontend/build_probe.txt
+frontend/build_probe.ps1
+frontend/download_log.txt
+frontend/download_photos.ps1
+frontend/patch_photos.ps1
+frontend/photo_build_log.txt
+frontend/photo_build_stderr.txt
+frontend/photo_build_stdout.txt
+frontend/photo_build_log.txt
+frontend/run_build.ps1
+frontend/run_build_out.txt
+frontend/run_build_err.txt
+frontend/verify_photos.ps1
+
+# Backend probe/test output logs
+backend/e2e_*.txt
+backend/e2e_*.png
+backend/probe*.txt
+backend/pytest_out.txt
+backend/pytest_code.txt
+backend/uvicorn_out.txt
+backend/health_out.txt
+backend/ready_check.txt
+backend/probe_log.txt
+backend/backend_live.txt
+backend/api_health.json
+backend/api_health2.txt
+backend/open_app.ps1
+
+# pytest
+backend/.pytest_cache/
+backend/tests/__pycache__/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+*.swp
+*.swo
