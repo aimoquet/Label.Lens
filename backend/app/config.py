@@ -12,7 +12,13 @@ class Settings(BaseSettings):
     ollama_timeout_seconds: float = 20.0
     ocr_engine: str = "auto"  # auto | paddle | tesseract
     sentence_transformer_model: str = "all-MiniLM-L6-v2"
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
+    # Comma-separated allowed origins.
+    # In production set CORS_ORIGINS to your Vercel domain(s), e.g.:
+    #   https://labellens.vercel.app,https://labellens-git-master.vercel.app
+    cors_origins: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:3000,https://labellens.vercel.app"
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",

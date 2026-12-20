@@ -1,6 +1,20 @@
 const HISTORY_STORAGE_KEY = "labellens_scan_history_v1";
 const PROFILE_STORAGE_KEY = "labellens_user_profile_v1";
 
+/**
+ * API base URL.
+ * - Local dev (Vite proxy): empty string → "/api/..." proxied to localhost:8000
+ * - Production (Vercel + Railway): set VITE_API_BASE in Vercel env vars
+ *   to the full Railway backend URL, e.g. https://labellens-backend.up.railway.app
+ */
+const API_BASE = import.meta.env.VITE_API_BASE
+  ? import.meta.env.VITE_API_BASE.replace(/\/$/, "")
+  : "";
+
+function apiUrl(path) {
+  return `${API_BASE}${path}`;
+}
+
 export const DEFAULT_PROFILE = {
   skin_type: "normal",
   allergies: [],
@@ -9,7 +23,7 @@ export const DEFAULT_PROFILE = {
 };
 
 export async function fetchHealth() {
-  const res = await fetch("/api/health");
+  const res = await fetch(apiUrl("/api/health"));
   if (!res.ok) {
     throw new Error(`Health check failed (HTTP ${res.status})`);
   }
@@ -28,7 +42,7 @@ export async function scanLabelImage({
   formData.append("category_hint", categoryHint);
   formData.append("profile_json", JSON.stringify(profile));
 
-  const res = await fetch("/api/scan", {
+  const res = await fetch(apiUrl("/api/scan"), {
     method: "POST",
     body: formData,
   });
@@ -54,7 +68,7 @@ export async function analyzePastedText({
   rawText,
   profile = DEFAULT_PROFILE,
 }) {
-  const res = await fetch("/api/analyze-text", {
+  const res = await fetch(apiUrl("/api/analyze-text"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -74,7 +88,7 @@ export async function analyzePastedText({
 }
 
 export async function compareProductsApi(payload) {
-  const res = await fetch("/api/compare", {
+  const res = await fetch(apiUrl("/api/compare"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
